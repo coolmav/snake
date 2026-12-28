@@ -63,33 +63,59 @@ document.querySelectorAll(".pad-btn").forEach((btn) => {
   btn.addEventListener("pointerdown", sendDir);
 });
 
-let touchStartX = 0;
-let touchStartY = 0;
 
-canvas.addEventListener("touchstart", (e) => {
-  const t = e.touches[0];
-  if (!t) return;
-  touchStartX = t.clientX;
-  touchStartY = t.clientY;
-}, { passive: true });
+// Touch
 
-canvas.addEventListener("touchmove", (e) => {
-  e.preventDefault();
-}, { passive: false });
+const TOUCH_DIRS = {
+  up: { x: 0, y: -1 },
+  down: { x: 0, y: 1 },
+  left: { x: -1, y: 0 },
+  right: { x: 1, y: 0 }
+};
 
-canvas.addEventListener("touchend", (e) => {
-  const t = e.changedTouches[0];
-  if (!t) return;
-  const dx = t.clientX - touchStartX;
-  const dy = t.clientY - touchStartY;
-  const threshold = 22;
+function attachTouchpad(el, { threshold = 22 } = {}) {
+  if (!el) return;
 
-  if (Math.abs(dx) < threshold && Math.abs(dy) < threshold) return;
-  if (Math.abs(dx) > Math.abs(dy)) {
-    engine.queueDirection(dx > 0 ? PAD_DIRS.right : PAD_DIRS.left);
-  } else {
-    engine.queueDirection(dy > 0 ? PAD_DIRS.down : PAD_DIRS.up);
-  }
-}, { passive: true });
+  let activePointerId = null;
+  let lastX = 0;
+  let lastY = 0;
+
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    activePointerId = e.pointerId;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    el.classList.add("is-active");
+    el.setPointerCapture?.(e.pointerId);
+  });
+
+  el.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== activePointerId) return;
+
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    if (Math.hypot(dx, dy) < threshold) return;
+
+    const dir =
+      Math.abs(dx) > Math.abs(dy)
+        ? (dx > 0 ? TOUCH_DIRS.right : TOUCH_DIRS.left)
+        : (dy > 0 ? TOUCH_DIRS.down : TOUCH_DIRS.up);
+
+    engine.queueDirection(dir);
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+
+  const endGesture = (e) => {
+    if (e.pointerId !== activePointerId) return;
+    activePointerId = null;
+    el.classList.remove("is-active");
+  };
+
+  el.addEventListener("pointerup", endGesture);
+  el.addEventListener("pointercancel", endGesture);
+}
+
+attachTouchpad(document.getElementById("touchpad"), { threshold: 22 });
 
 engine.resetGame();

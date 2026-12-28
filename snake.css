@@ -315,74 +315,39 @@ button.secondary {
   flex-wrap: wrap;
 }
 
-.touch-pad {
+
+/* touchpad styles */
+.touchpad {
   display: none;
-  grid-template-columns: repeat(3, 58px);
-  grid-template-rows: repeat(2, 48px);
-  gap: 6px;
+  position: relative;
+  width: 100%;
+  height: 112px;
+  border-radius: 12px;
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.92));
+  border: 1px dashed #475569;
+  align-items: center;
   justify-content: center;
-  margin-top: 2px;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  overflow: hidden;
 }
 
-.pad-btn {
-  height: 48px;
-  font-size: 16px;
-  font-weight: 700;
-  background: #334155;
-  color: #f8fafc;
-  touch-action: manipulation;
+.touchpad.is-active {
+  border-style: solid;
+  border-color: #38bdf8;
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.96));
 }
 
-.pad-up { grid-column: 2; grid-row: 1; }
-.pad-left { grid-column: 1; grid-row: 2; }
-.pad-down { grid-column: 2; grid-row: 2; }
-.pad-right { grid-column: 3; grid-row: 2; }
+.touchpad-hint {
+  font-size: 12px;
+  color: #94a3b8;
+  pointer-events: none;
+}
 
 @media (hover: none) and (pointer: coarse), (max-width: 640px) {
-  body {
-    padding: 10px;
-    align-items: start;
-  }
-
-  .hud {
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    padding: 8px;
-  }
-
-  .bar-row {
-    grid-template-columns: 56px 1fr 56px;
-    gap: 6px;
-    font-size: 11px;
-  }
-
-  .pickup-banner {
-    max-width: 100%;
-  }
-
-  .activate-combo-btn {
-    width: 100%;
-    height: 34px;
-  }
-
-  .stage-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .legend {
-    flex-direction: row;
-    justify-content: space-around;
-  }
-
-  .touch-pad {
-    display: grid;
-  }
-
-  .meta {
-    font-size: 11px;
+  .touchpad {
+    display: flex;
   }
 }
 

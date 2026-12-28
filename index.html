@@ -40,7 +40,7 @@
     <div class="stage-row">
       <canvas id="game" width="420" height="420"></canvas>
     
-      <aside class="legend" aria-label="Leyenda de objetos">
+      <!-- <aside class="legend" aria-label="Leyenda de objetos">
         <div class="legend-item">
           <span class="dot dot-heal"></span>
           <span>Vida</span>
@@ -53,14 +53,11 @@
           <span class="star-icon">★</span>
           <span>Huevo</span>
         </div>
-      </aside>
+      </aside> -->
     </div>
 
-    <div class="touch-pad" aria-label="Controles táctiles">
-      <button type="button" class="pad-btn pad-up" data-dir="up" aria-label="Arriba">▲</button>
-      <button type="button" class="pad-btn pad-left" data-dir="left" aria-label="Izquierda">◀</button>
-      <button type="button" class="pad-btn pad-down" data-dir="down" aria-label="Abajo">▼</button>
-      <button type="button" class="pad-btn pad-right" data-dir="right" aria-label="Derecha">▶</button>
+    <div id="touchpad" class="touchpad" aria-label="Touchpad de dirección">
+      <span class="touchpad-hint">Desliza para girar</span>
     </div>
 
     <div class="meta">
