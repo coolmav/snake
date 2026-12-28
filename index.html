@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake por Niveles — Prototipo v5</title>
+  <link rel="stylesheet" href="snake.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- <div id="pickupBanner" class="pickup-banner" aria-live="polite"></div> -->
+
+    <div class="hud">
+      <div>Nivel: <strong id="levelLabel">1</strong> (<span id="shapeLabel">Cuadro</span>)</div>
+      <div>Bloques: <strong id="blocksLabel">0/0</strong></div>
+      <button id="pauseBtn" class="secondary" type="button">Pausar</button>
+      <button id="restartBtn" type="button">Reiniciar</button>
+
+      <div class="bar-group">
+        <div class="bar-row">
+          <span>Vida</span>
+          <div class="bar-wrap"><div id="hpBar" class="hp-bar"></div></div>
+          <span id="hpText">100/100</span>
+        </div>
+        <div class="bar-row">
+          <span>Escudo</span>
+          <div class="bar-wrap"><div id="shieldBar" class="shield-bar"></div></div>
+          <span id="shieldText">0/3</span>
+        </div>
+        
+        <button id="activateComboBtn" type="button" class="activate-combo-btn" disabled>Activar</button>
+      </div>
+
+        <div id="pickupBanner" class="pickup-banner" aria-live="polite"></div>
+        <span id="eggBadge" class="badge">Huevo: pendiente</span>
+        <span id="shieldBadge" class="badge">Escudo: activo</span>
+    </div>
+
+
+    <div class="stage-row">
+      <canvas id="game" width="420" height="420"></canvas>
+    
+      <aside class="legend" aria-label="Leyenda de objetos">
+        <div class="legend-item">
+          <span class="dot dot-heal"></span>
+          <span>Vida</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-shield"></span>
+          <span>Escudo</span>
+        </div>
+        <div class="legend-item">
+          <span class="star-icon">★</span>
+          <span>Huevo</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="touch-pad" aria-label="Controles táctiles">
+      <button type="button" class="pad-btn pad-up" data-dir="up" aria-label="Arriba">▲</button>
+      <button type="button" class="pad-btn pad-left" data-dir="left" aria-label="Izquierda">◀</button>
+      <button type="button" class="pad-btn pad-down" data-dir="down" aria-label="Abajo">▼</button>
+      <button type="button" class="pad-btn pad-right" data-dir="right" aria-label="Derecha">▶</button>
+    </div>
+
+    <div class="meta">
+      <span id="statusLabel">Flechas o WASD · P para pausar</span>
+      <span id="cycleLabel">Ciclo: 0 · Total: 0</span>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+snake-v5/
+├── index.html          # Contenedor HTML, canvas, barras de vida/escudo y leyenda
+├── snake.css          # Estilos del tablero, colores (verde/azul) y banner
+└── js/
+    ├── config.js       # Niveles, máscaras (Cuadro, Gato), colores y constantes
+    ├── state.js        # Estado inicial, búsqueda de celdas libres y reubicación
+    ├── engine.js       # Movimiento, colisiones, escudo, huevo aleatorio y timers
+    ├── renderer.js     # Dibujo en Canvas (serpiente, bolas y degradado del huevo)
+    ├── hud.js          # Actualización de barras, badges, banner y botones
+    └── main.js         # Eventos de teclado/clic y arranque del juego
