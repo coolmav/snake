@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Snake por Niveles — Prototipo v5</title>
   <link rel="stylesheet" href="snake.css" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
 </head>
 <body>
   <div class="app">
@@ -66,6 +73,18 @@
     </div>
   </div>
 
+  <!-- <script type="module" src="js/main.js"></script> -->
+
   <script type="module" src="js/main.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.error("Error registrando Service Worker:", err);
+        });
+      });
+    }
+  </script>
+
 </body>
 </html>
